@@ -1,0 +1,30 @@
+<div class="chat-input-container">
+  <div class="chat-input-bar">
+
+    <textarea
+      class="chat-textarea"
+      [(ngModel)]="inputText"
+      (keydown)="handleKeyDown($event)"
+      placeholder="Type a message... (Enter to send, Shift+Enter for newline)"
+      rows="1"
+      [disabled]="isLoading"
+      aria-label="Message input">
+    </textarea>
+
+    <button
+      class="send-btn"
+      (click)="handleSend()"
+      [disabled]="isLoading || !inputText.trim()">
+      <span>{{ isLoading ? '...' : 'Send ➤' }}</span>
+    </button>
+
+  </div>
+
+  <button
+    class="clear-btn"
+    (click)="handleClear()"
+    [disabled]="isLoading">
+    🗑 Clear Chat
+  </button>
+
+</div>

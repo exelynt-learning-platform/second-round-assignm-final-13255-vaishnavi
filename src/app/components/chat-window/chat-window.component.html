@@ -1,0 +1,36 @@
+<div class="chat-window">
+
+  <!-- Empty state -->
+  <div class="empty-state"
+       *ngIf="(messages$ | async)?.length === 0 && !(loading$ | async)">
+    <span class="empty-icon">💬</span>
+    <p>Start a conversation with Claude AI!</p>
+    <p class="empty-hint">Type a message below and press Send.</p>
+  </div>
+
+  <!-- Message list — only show messages with actual text -->
+  <ng-container *ngFor="let msg of (messages$ | async); trackBy: trackById">
+    <app-message-bubble
+      *ngIf="msg && msg.text && msg.text.trim().length > 0"
+      [message]="msg">
+    </app-message-bubble>
+  </ng-container>
+
+  <!-- Loading spinner -->
+  <div class="spinner-container" *ngIf="loading$ | async">
+    <div class="spinner"></div>
+    <span class="spinner-text">Claude is thinking...</span>
+  </div>
+
+  <!-- Error banner -->
+  <div class="error-banner"
+       *ngIf="error$ | async as error"
+       role="alert">
+    <span>⚠️ {{ error }}</span>
+    <button class="error-dismiss" (click)="dismissError()">✕</button>
+  </div>
+
+  <!-- Auto scroll anchor -->
+  <div #scrollAnchor></div>
+
+</div>

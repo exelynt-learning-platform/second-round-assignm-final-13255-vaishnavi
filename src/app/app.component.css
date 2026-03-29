@@ -1,0 +1,66 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 860px;
+  margin: 0 auto;
+  background: #f0f2f5;
+  box-shadow: 0 0 40px rgba(0,0,0,0.12);
+}
+
+.app-header {
+  background: #6c63ff;
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo    { font-size: 32px; }
+.header-title   { font-size: 20px; font-weight: 700; }
+.header-subtitle { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  background: rgba(255,255,255,0.15);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .app-container  { max-width: 100%; }
+  .header-title   { font-size: 16px; }
+  .header-logo    { font-size: 24px; }
+}

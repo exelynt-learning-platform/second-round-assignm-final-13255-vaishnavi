@@ -1,0 +1,31 @@
+<div class="bubble-wrapper"
+     [class.user-wrapper]="isUser"
+     [class.ai-wrapper]="!isUser">
+
+  <!-- Avatar -->
+  <div class="avatar"
+       [class.user-avatar]="isUser"
+       [class.ai-avatar]="!isUser">
+    {{ isUser ? '👤' : '🤖' }}
+  </div>
+
+  <!-- Content -->
+  <div class="bubble-content" [class.align-end]="isUser">
+
+    <!-- Sender label -->
+    <span class="bubble-sender">
+      {{ isUser ? 'You' : 'Claude AI' }}
+    </span>
+
+    <!-- Message bubble -->
+    <div class="bubble"
+         [class.user-bubble]="isUser"
+         [class.ai-bubble]="!isUser">
+      {{ message.text }}
+    </div>
+
+    <!-- Timestamp -->
+    <span class="bubble-time">{{ formattedTime }}</span>
+
+  </div>
+</div>
